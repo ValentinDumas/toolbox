@@ -238,13 +238,16 @@ const c = createCipheriv('aes-256-gcm', kek, iv, { authTagLength: 16 }); c.setAA
 | A6 | Gestion locative = traitement non occasionnel ⇒ registre art. 30 requis | RGPD | Faible |
 | A7 | Normalisation NFC de la passphrase évite les écarts macOS/Windows | Pattern 3 | Faible |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Anonymisation vs pseudonymisation (CNIL référentiel §57).**
    - What we know : neutraliser l'identité en gardant montants et liens = pseudonymisation au sens CNIL ; conservation justifiée par art. 17.3(b) (obligation légale) et 17.3(e) (contentieux).
    - Recommendation : libellés UI et `RGPD.md` disent « données d'identité effacées, pièces comptables conservées (art. 17.3 b/e) » ; afficher la date de fin de conservation. Pas de nouveau périmètre.
+   - RESOLVED : repris en 11-07 (libellés, RGPD.md, date de fin de conservation).
 2. **Garant (cautionnement).** Données personnelles d'un tiers stockées sur le Bail, hors D-13. Recommendation : ne pas l'inclure (décision verrouillée limitée au Locataire), le documenter comme limite dans `RGPD.md`, à confirmer par l'user.
+   - RESOLVED (orchestrateur, 2026-11-15) : garant hors périmètre de D-13, limite affichée sur l'écran d'effacement (11-07) et documentée dans RGPD.md ; signalé à l'user, réversible à la relecture.
 3. **Compléments art. 13 à D-15.** La note doit aussi couvrir : droit à la portabilité, caractère contractuel/légal de la fourniture des données et conséquence d'un refus (13.2.e), absence de décision automatisée (13.2.f), intérêt légitime si invoqué (recouvrement d'impayés, 6.1.f). Recommendation : les inclure — exigence de l'article cité par D-15, pas une extension.
+   - RESOLVED : repris en 11-04 (note-information).
 
 ## Environment Availability
 

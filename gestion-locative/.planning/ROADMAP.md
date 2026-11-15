@@ -72,7 +72,19 @@ Full v1.0 phase details archived in [milestones/v1.0-ROADMAP.md](milestones/v1.0
   2. L'utilisateur peut déclencher une sauvegarde de la base chiffrée **et** du dossier `documents/` en une action.
   3. L'utilisateur peut restaurer une sauvegarde ; la restauration est validée par un contrôle d'intégrité qui détecte une archive corrompue.
   4. La conformité RGPD est opérable : note d'information locataire générée, droit à l'effacement exécutable, registre de traitement disponible.
-**Plans**: TBD
+**Plans**: 12 plans (6 waves)
+- [ ] 11-01-PLAN.md — Pilote SQLite chiffré, ouverture par clé, migration clair → chiffré (wave 1)
+- [ ] 11-02-PLAN.md — Domaine sauvegarde et codec .glbak (wave 1)
+- [ ] 11-03-PLAN.md — Anonymisation du locataire (wave 1)
+- [ ] 11-04-PLAN.md — Registre de traitement, note d'information, groupe Paramètres (wave 1)
+- [ ] 11-05-PLAN.md — Passphrase, enveloppe de clé, clé de secours (wave 2)
+- [ ] 11-06-PLAN.md — Écriture et vérification d'archive (wave 2)
+- [ ] 11-07-PLAN.md — Écran d'effacement, RGPD.md (wave 2)
+- [ ] 11-08-PLAN.md — Porte de base, verrou, écrans de déverrouillage (wave 3)
+- [ ] 11-09-PLAN.md — Passphrase oubliée, BDD déverrouillage (wave 4)
+- [ ] 11-12-PLAN.md — Garde Origin/Host, démarrage réel, retrait CLI (wave 4)
+- [ ] 11-10-PLAN.md — Sauvegarde manuelle et pré-migration (wave 5)
+- [ ] 11-11-PLAN.md — Restauration vérifiée, BDD sauvegarde (wave 6)
 **UI hint**: yes
 
 > **Note de séquençage** : BAK-02 (chiffrement SQLCipher) est traité **avant** BAK-01 (backup/restore) à l'intérieur de la phase — la sauvegarde et le contrôle d'intégrité doivent porter sur une base chiffrée. La passphrase d'ouverture conditionne aussi la restauration.
