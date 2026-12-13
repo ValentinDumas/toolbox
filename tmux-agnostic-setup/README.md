@@ -34,6 +34,7 @@ Opinionated tmux setup for persistent, multi-project terminal workflows — name
 | `bin/grid.sh` | Pane count manager for the focused session — the `g` command |
 | `bin/lib.sh` | Shared helpers: server bootstrap, save/restore, notifications |
 | `config/statusbar.sh` | Right-side status bar: current dir · git branch + diff · battery · time |
+| Pane banner (`config/tmux.conf`) | Colored title line at the top of each pane: the Claude Code conversation title, or the folder at a shell prompt |
 | `install.sh` | Symlinks the checkout into place and installs the plugins |
 
 ---
