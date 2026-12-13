@@ -1,6 +1,0 @@
-[tools]
-node = "22"
-pnpm = "9"
-
-[settings]
-experimental = false
