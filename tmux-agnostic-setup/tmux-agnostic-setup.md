@@ -298,8 +298,8 @@ that pane is working on:
 | Any program (Claude Code…) | Pane title: for Claude Code, the conversation title (`/rename`, else the automatic title) with its activity marker | `✳ Connexion Figma via token personnel` |
 | A shell at its prompt (`zsh`, `bash`, `sh`, `fish`) | Folder name, instead of the hostname or a title left by an exited program | `esgi-cours-java-s2` |
 
-- The focused pane is pink (`#FF87AF`, the same as its border) in bold. The other panes are gray
-  (`colour238`).
+- The focused pane is gold (`#D9B44A`, the bright gold of the Ambre charter, the same as its border)
+  with dark ink text (`#1C1A17`) in bold. The other panes are gray (`colour238`).
 - A title longer than the pane is cut with `…`. Each banner follows its own pane width, whatever
   the grid size.
 - The banner updates by itself: Claude Code writes its title into the pane title (OSC 2), and
