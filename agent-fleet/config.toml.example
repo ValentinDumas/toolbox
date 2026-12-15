@@ -5,7 +5,7 @@
 target_repo = "ValentinDumas/toolbox"
 
 # Absolute path to the target project on disk
-target_path = "/Users/valentinshodo/Projects/toolbox/invoice-manager"
+target_path = "/Users/valentinshodo/Projects/perso/toolbox/invoice-manager"
 
 # How often the dispatcher polls for new issues (seconds)
 # 300 = 5 minutes. Stays within prompt cache TTL.

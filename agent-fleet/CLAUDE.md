@@ -73,7 +73,7 @@ config.toml               Local config (gitignored — copy from config.toml.exa
 ## Setup
 
 ```bash
-cd ~/Projects/toolbox/agent-fleet
+cd ~/Projects/perso/toolbox/agent-fleet
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
