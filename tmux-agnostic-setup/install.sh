@@ -10,6 +10,9 @@ CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 TMUX_DIR="$CONFIG_HOME/tmux"
 BIN_DIR="$HOME/.local/bin"
 PLUGIN_DIR="$TMUX_DIR/plugins"
+# iTerm2 loads every JSON file here as a "dynamic profile"; skipped when iTerm2 is absent.
+ITERM_HOME="$HOME/Library/Application Support/iTerm2"
+ITERM_DIR="$ITERM_HOME/DynamicProfiles"
 MARK_BEGIN="# >>> tmux-agnostic-setup >>>"
 MARK_END="# <<< tmux-agnostic-setup <<<"
 
@@ -57,11 +60,12 @@ bin/grid.sh|TMUX_DIR/layouts/grid.sh
 projects|TMUX_DIR/projects
 bin/proj.sh|BIN_DIR/proj
 bin/grid.sh|BIN_DIR/g
+config/iterm2/ambre.json|ITERM_DIR/ambre.json
 MAP
 }
 
 expand_dst() {
-    printf '%s\n' "$1" | sed -e "s#^TMUX_DIR#$TMUX_DIR#" -e "s#^BIN_DIR#$BIN_DIR#"
+    printf '%s\n' "$1" | sed -e "s#^TMUX_DIR#$TMUX_DIR#" -e "s#^BIN_DIR#$BIN_DIR#" -e "s#^ITERM_DIR#$ITERM_DIR#"
 }
 
 shell_rc() {
@@ -130,6 +134,9 @@ command -v tmux >/dev/null 2>&1 || die "tmux is not installed"
 
 printf 'Installing tmux-agnostic-setup from %s\n' "$REPO"
 targets | while IFS='|' read -r src dst; do
+    case "$dst" in
+        ITERM_DIR/*) [ -d "$ITERM_HOME" ] || { info "skip     $src (iTerm2 not installed)"; continue; } ;;
+    esac
     link "$src" "$(expand_dst "$dst")"
 done
 install_shell_block

@@ -47,6 +47,7 @@ tmux-agnostic-setup/            ← the checkout
   bin/lib.sh                    shared helpers (not symlinked; found next to the scripts)
   config/tmux.conf
   config/statusbar.sh
+  config/iterm2/ambre.json      iTerm2 color profile (macOS)
   shell/aliases.sh
   projects/<name>.sh            optional per-project session scripts (gitignored)
   projects/example.sh.tmpl      template
@@ -63,6 +64,9 @@ tmux-agnostic-setup/            ← the checkout
 ~/.local/bin/
   proj             -> bin/proj.sh
   g                -> bin/grid.sh
+
+~/Library/Application Support/iTerm2/DynamicProfiles/   (only when iTerm2 is installed)
+  ambre.json       -> config/iterm2/ambre.json
 
 ~/.local/state/
   tmux-grid-<session>-last       pane count per session
@@ -119,7 +123,7 @@ cd toolbox/tmux-agnostic-setup
 
 It is idempotent — re-run it after moving the checkout or on a new machine. It:
 
-- symlinks every file listed above, backing up anything real it finds to `<file>.bak`
+- symlinks every file listed above, backing up anything real it finds to `<file>.bak`; the iTerm2 profile is skipped when `~/Library/Application Support/iTerm2` does not exist
 - clones TPM into `~/.config/tmux/plugins/` and installs tmux-resurrect
 - appends one guarded block to `~/.zshrc` or `~/.bashrc` that sources `aliases.sh` and puts `~/.local/bin` on `PATH`
 
@@ -336,6 +340,24 @@ that pane is working on:
 **Keys → Key Bindings**
 - Presets → Natural Text Editing — Home/End/⌥←/⌥→/⌥⌫ work as expected in the shell
 - If ⌥⌫ (delete word) stops working: verify `⌥⌫` → Send Hex Code `0x1b 0x7f`. Reapply Natural Text Editing preset if missing.
+
+### Color profile: Ambre
+
+`install.sh` links `config/iterm2/ambre.json` into iTerm2's dynamic profiles: a profile named
+**Ambre** appears in **Profiles** at once, no restart. It is the dark palette the pane banner
+gold (`#D9B44A`) was chosen on:
+
+- background `#2B2B2B`, text `#BBBBBB`
+- grays brightened for legibility: ANSI 7 `#B4B4B4`, ANSI 8 `#8C8C8C`
+- faint text opacity 0.75 (iTerm2 default 0.5), minimum contrast 0.4
+
+Ambre inherits every other setting (font, keys…) from the stock iTerm2 profile named
+`Default`. Make it yours with **Profiles → Other Actions → Set as Default**.
+
+Changes made in the iTerm2 settings window are not written back to the JSON: edit the file,
+iTerm2 reloads it. For machine-specific settings (background image, working directory, key
+map), add a second file next to it — not in this repo, e.g. `perso-ambre.json` — whose profile
+sets `"Dynamic Profile Parent Name": "Ambre"` and only the keys it overrides.
 
 ### Shell Integration
 

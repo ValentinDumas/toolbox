@@ -84,7 +84,7 @@ exec $SHELL -l
 tmux kill-server && proj grid
 ```
 
-`install.sh` is idempotent — re-run it after moving the checkout or on a new machine. It symlinks every file into `~/.config/tmux/` and `~/.local/bin/`, backing up anything real it finds to `<file>.bak`; clones TPM and installs tmux-resurrect; and adds one guarded block to `~/.zshrc` / `~/.bashrc` that sources the aliases and puts `~/.local/bin` on `PATH`. `./install.sh --uninstall` reverses it.
+`install.sh` is idempotent — re-run it after moving the checkout or on a new machine. It symlinks every file into `~/.config/tmux/` and `~/.local/bin/` — plus, when iTerm2 is installed, the `Ambre` color profile into iTerm2's dynamic profiles — backing up anything real it finds to `<file>.bak`; clones TPM and installs tmux-resurrect; and adds one guarded block to `~/.zshrc` / `~/.bashrc` that sources the aliases and puts `~/.local/bin` on `PATH`. `./install.sh --uninstall` reverses it.
 
 Install tmux first (`brew install tmux`, `apt install tmux`, …) and optionally fzf — `proj` with no argument uses it for a styled session picker, falling back to tmux's `choose-tree`.
 
@@ -125,6 +125,7 @@ tmux-agnostic-setup.md     full install + config guide (platform notes, iTerm2, 
 install.sh                 symlink installer
 bin/                       proj.sh, grid.sh, lib.sh
 config/                    tmux.conf, statusbar.sh
+config/iterm2/ambre.json   iTerm2 color profile the pane colors were chosen on (macOS)
 shell/aliases.sh           g, g+, g-, proj
 projects/                  per-project session scripts (gitignored) + template
 docs/specs/                design documents
